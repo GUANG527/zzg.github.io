@@ -29,31 +29,6 @@
     @media(max-width:480px){.page-title{font-size:29px}.project-detail{padding:20px}.project-detail-title{font-size:27px}.project-prose{font-size:13px}.page-head{align-items:flex-start}.project-detail-top{gap:12px}}
     @media print{.hero-actions,.latest-practice,.project-back{display:none}.page{padding:0}.project-detail{max-width:none;border:0;padding:0}.nav{display:none}}
     #project-catalog { border-top: 1px solid var(--line); padding-top: 20px; }
-    .assistant-section { padding-top: 20px; }
-    .assistant-panel { background: var(--card); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
-    .assistant-log { display: grid; gap: 16px; max-height: 480px; padding: 22px; overflow: auto; overscroll-behavior: contain; }
-    .assistant-message { min-width: 0; max-width: min(100%, 74ch); }
-    .assistant-message.user { justify-self: end; padding: 10px 14px; border-radius: 6px; background: var(--soft); }
-    .assistant-speaker { display: block; margin-bottom: 4px; font-size: 12px; color: var(--sage); }
-    .assistant-text { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.8; }
-    .assistant-sources { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 12px; font-size: 12px; color: var(--accent); }
-    .assistant-sources a { text-decoration: underline; text-underline-offset: 3px; }
-    .assistant-form { display: grid; gap: 10px; padding: 20px 22px; }
-    .assistant-log:not([hidden]) + .assistant-form { border-top: 1px solid var(--line); }
-    .assistant-options { display: flex; flex-wrap: wrap; gap: 8px; }
-    .assistant-option { border: 1px solid var(--line); background: transparent; border-radius: 4px; color: var(--sage); padding: 6px 10px; font-size: 12px; }
-    .assistant-option:not(:disabled):hover { background: var(--soft); }
-    .assistant-input-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 10px; }
-    .assistant-input { width: 100%; min-height: 62px; resize: vertical; padding: 10px 12px; border: 1px solid var(--line); border-radius: 4px; background: var(--paper); color: var(--ink); font: inherit; }
-    .assistant-input:focus-visible { outline: 2px solid var(--sage); outline-offset: 2px; }
-    .assistant-input-row .button { min-width: 66px; min-height: 40px; }
-    .assistant-status { min-height: 1.65em; margin: 0; font-size: 12px; color: var(--muted); }
-    @media (max-width: 480px) {
-      .assistant-form, .assistant-log { padding: 14px; }
-      .assistant-input { font-size: 16px; }
-      .assistant-log { max-height: 58vh; }
-    }
-    @media print { .assistant-form { display: none; } .assistant-log { max-height: none; } }
     .flow-panel { margin: 14px 0; border: 1px solid var(--line); border-radius: 5px; background: var(--card); }
     .flow-panel summary { padding: 12px 16px; color: var(--sage); cursor: pointer; font-weight: 600; }
     .flow-scroll { overflow-x: auto; padding: 6px 10px 12px; border-top: 1px solid var(--line); }
@@ -75,7 +50,8 @@
       .flow-routes li { gap: 4px; }
       .flow-routes li > span { font-size: 12px; padding: 5px; }
     }
-  </style>
+  .home-capability{background:var(--card);color:var(--ink);text-align:left;padding:20px;border:1px solid var(--line);border-radius:5px;font:inherit}.home-capability:hover{border-color:var(--sage)}.home-capability h3{margin:0 0 8px;font:500 22px/1.4 var(--serif)}.home-capability p{margin:0;color:var(--muted);font-size:13px}
+</style>
 </head>
 <body id="top">
   <a class="skip" href="#main" data-skip-content>跳到当前页面内容</a>
@@ -92,29 +68,7 @@
           <div><div class="eyebrow">Personal technical atlas</div><h1 id="hero-title" tabindex="-1"></h1></div>
           <div class="hero-side"><p id="intro"></p><div class="hero-actions"><a class="button primary" href="#atlas" data-page="atlas">探索能力图谱 <span aria-hidden="true">↗</span></a><a class="button" href="#practice" data-page="practice">浏览项目实践 <span aria-hidden="true">↗</span></a></div><button class="text-button latest-practice" id="latest-practice" hidden></button></div>
         </div>
-        <section class="section assistant-section" aria-labelledby="assistant-title">
-          <div class="section-heading">
-            <div class="section-title"><h2 id="assistant-title">问问我的AI助手</h2></div>
-            <p class="section-caption" id="assistant-scope">根据本站的能力图谱和项目实践回答。</p>
-          </div>
-          <div class="assistant-panel">
-            <div class="assistant-log" id="assistant-log" role="region" aria-label="对话记录" tabindex="0" hidden></div>
-            <form class="assistant-form" id="assistant-form" aria-describedby="assistant-scope">
-              <div class="assistant-options" id="assistant-options" aria-label="示例问题">
-                <button class="assistant-option" type="button">数据研发智能体怎样从需求生成 SQL？</button>
-                <button class="assistant-option" type="button">营销项目的跑批和实时链路有什么区别？</button>
-                <button class="assistant-option" type="button">外贸选品任务中断后怎样继续？</button>
-              </div>
-              <label class="sr-only" for="assistant-question">输入与本站材料有关的问题</label>
-              <div class="assistant-input-row">
-                <textarea class="assistant-input" id="assistant-question" rows="2" maxlength="800" placeholder="例如，数据研发智能体有哪些交付物？" required></textarea>
-                <button class="button primary" id="assistant-send" type="submit">发送</button>
-                <button class="button" id="assistant-stop" type="button" hidden>停止</button>
-              </div>
-              <p class="assistant-status" id="assistant-status" role="status"></p>
-            </form>
-          </div>
-        </section>
+        <section class="section" aria-labelledby="home-capabilities-title"><div class="section-heading"><h2 id="home-capabilities-title">六个核心能力</h2></div><div class="case-grid"><button type="button" class="home-capability" data-entry="ai"><h3>AI</h3><p>组织知识、经验与工具，让AI在明确边界内承担理解、判断与实现工作，并以工程控制和人工确认支撑交付。</p></button><button type="button" class="home-capability" data-entry="data"><h3>数据</h3><p>连接业务语义与物理数据，围绕AI可用、数仓建模、字段解析和资产复用组织数据。</p></button><button type="button" class="home-capability" data-entry="engineering"><h3>工程化</h3><p>从PoC完整逻辑出发，逐层映射业务与技术实现，通过流程控制、数据约定和算法解耦支撑持续交付。</p></button><button type="button" class="home-capability" data-entry="architecture"><h3>架构</h3><p>统筹人员、AI、知识与程序的职责，组织数据分层和算法协同，维护开发逻辑与实际实现的对应关系。</p></button><button type="button" class="home-capability" data-entry="algorithm"><h3>算法</h3><p>围绕业务任务组合程序处理与AI能力，结合架构、工程要求和实际瓶颈优化应用算法。</p></button><button type="button" class="home-capability" data-entry="cost"><h3>成本</h3><p>在统一业务范围、质量与时效要求下，比较模型、数据、工程、架构和算法运行带来的各类投入。</p></button></div></section>
       </div>
     </section>
     <section class="page atlas-page" id="page-atlas" aria-labelledby="atlas-title" hidden>
@@ -364,177 +318,6 @@
       $('latest-practice').textContent='项目实践 · '+featuredCase.title+' ↗';
     }
     renderCases();applyRoute(history.state);saveNavigation(true);
-  </script>
-  <script>
-    (() => {
-      'use strict';
-      const ASSISTANT_ENDPOINT = "";
-      const endpoint = ASSISTANT_ENDPOINT || (
-        ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname) ? '/api/chat' : ''
-      );
-      const form = document.getElementById('assistant-form');
-      const log = document.getElementById('assistant-log');
-      const input = document.getElementById('assistant-question');
-      const send = document.getElementById('assistant-send');
-      const stop = document.getElementById('assistant-stop');
-      const status = document.getElementById('assistant-status');
-      const options = [...document.querySelectorAll('#assistant-options button')];
-      const answeredQuestions = [];
-      let currentRequest = null;
-
-      if (location.protocol === 'file:' || !endpoint) {
-        input.disabled = send.disabled = true;
-        options.forEach(option => { option.disabled = true; });
-        status.textContent = location.protocol === 'file:'
-          ? '对话需要在线接口，请从网站或本地预览打开。'
-          : '此页面的对话接口尚未配置。';
-        return;
-      }
-
-      function addMessage(speaker, content, user = false) {
-        const message = document.createElement('div');
-        message.className = user ? 'assistant-message user' : 'assistant-message';
-        const label = document.createElement('strong');
-        label.className = 'assistant-speaker';
-        label.textContent = speaker;
-        const text = document.createElement('p');
-        text.className = 'assistant-text';
-        text.textContent = content;
-        message.append(label, text);
-        log.hidden = false;
-        log.append(message);
-        return {message, text};
-      }
-
-      function addSources(message, sources) {
-        if (!Array.isArray(sources)) return;
-        const links = document.createElement('div');
-        links.className = 'assistant-sources';
-        links.setAttribute('aria-label', '相关材料');
-        for (const item of sources.slice(0, 6)) {
-          if (typeof item?.href !== 'string' || typeof item.title !== 'string') continue;
-          if (!/^#(?:atlas|practice|(?:case|edge|node)\/[a-z0-9][a-z0-9-]*)$/.test(item.href)) continue;
-          const link = document.createElement('a');
-          link.href = item.href;
-          link.textContent = item.title.slice(0, 100);
-          links.append(link);
-        }
-        if (links.childElementCount) message.append(links);
-      }
-
-      async function readStream(body, receive) {
-        const reader = body.getReader();
-        const decoder = new TextDecoder();
-        let buffer = '';
-        let event = 'message';
-        let lines = [];
-        try {
-          while (true) {
-            const {value, done} = await reader.read();
-            buffer += decoder.decode(value, {stream: !done});
-            let end;
-            while ((end = buffer.indexOf('\n')) !== -1) {
-              const line = buffer.slice(0, end).replace(/\r$/, '');
-              buffer = buffer.slice(end + 1);
-              if (line === '') {
-                if (lines.length && receive(event, JSON.parse(lines.join('\n')))) return;
-                event = 'message';
-                lines = [];
-              } else if (line.startsWith('event:')) {
-                event = line.slice(6).trim();
-              } else if (line.startsWith('data:')) {
-                lines.push(line.slice(5).replace(/^ /, ''));
-              }
-            }
-            if (done) throw new Error('missing stream completion');
-          }
-        } finally {
-          reader.cancel().catch(() => {});
-          reader.releaseLock();
-        }
-      }
-
-      options.forEach(option => option.addEventListener('click', () => {
-        input.value = option.textContent;
-        input.focus();
-      }));
-      stop.addEventListener('click', () => currentRequest?.abort());
-      input.addEventListener('keydown', event => {
-        if (event.key === 'Enter' && !event.shiftKey && !event.isComposing && event.keyCode !== 229) {
-          event.preventDefault();
-          if (!currentRequest) form.requestSubmit();
-        }
-      });
-
-      form.addEventListener('submit', async event => {
-        event.preventDefault();
-        const question = input.value.trim();
-        if (!question || question.length > 800 || currentRequest) return;
-        const request = new AbortController();
-        currentRequest = request;
-        input.value = '';
-        send.hidden = true;
-        stop.hidden = false;
-        status.textContent = '正在查找相关材料…';
-        addMessage('你', question, true);
-        const answer = addMessage('AI 助手', '');
-        log.scrollTop = log.scrollHeight;
-        let failure = '连接中断，请重试。';
-        try {
-          const response = await fetch(endpoint, {
-            method: 'POST',
-            headers: {'Content-Type': 'application/json', Accept: 'text/event-stream'},
-            body: JSON.stringify({question, history: answeredQuestions}),
-            signal: request.signal,
-            credentials: 'omit'
-          });
-          if (!response.ok) {
-            const error = (await response.json().catch(() => null))?.error;
-            failure = typeof error === 'string' ? error.slice(0, 180) : '暂时无法连接助手，请稍后重试。';
-            throw new Error('request failed');
-          }
-          if (!response.body || !response.headers.get('content-type')?.includes('text/event-stream')) {
-            throw new Error('missing event stream');
-          }
-          await readStream(response.body, (type, data) => {
-            if (type === 'delta' && typeof data?.text === 'string') {
-              const isAtBottom = log.scrollHeight - log.scrollTop - log.clientHeight < 32;
-              answer.text.append(document.createTextNode(data.text));
-              if (status.textContent !== '正在生成回复…') status.textContent = '正在生成回复…';
-              if (isAtBottom) log.scrollTop = log.scrollHeight;
-            }
-            if (type === 'error') {
-              if (typeof data?.message === 'string') failure = data.message.slice(0, 180);
-              throw new Error('stream failed');
-            }
-            if (type !== 'done') return false;
-            if (data?.status === 'out_of_scope') {
-              answer.text.textContent ||= '这个问题超出了本站材料范围。';
-              status.textContent = '请换一个与本站材料有关的问题。';
-            } else if (data?.status === 'limit' || data?.status === 'answered') {
-              if (!answer.text.textContent.trim()) throw new Error('empty response');
-              answeredQuestions.push(question);
-              if (answeredQuestions.length > 3) answeredQuestions.shift();
-              addSources(answer.message, data.sources);
-              status.textContent = data.status === 'limit' ? '回复已达到本次上限。' : '回复完成。';
-            } else {
-              throw new Error('invalid stream completion');
-            }
-            return true;
-          });
-        } catch {
-          if (request.signal.aborted) failure = '已停止生成。';
-          if (!answer.text.textContent) answer.text.textContent = failure;
-          status.textContent = failure;
-          if (!input.value) input.value = question;
-        } finally {
-          currentRequest = null;
-          send.hidden = false;
-          if (document.activeElement === stop) input.focus({preventScroll: true});
-          stop.hidden = true;
-        }
-      });
-    })();
   </script>
 </body>
 </html>
