@@ -1,43 +1,89 @@
-# Simple workflow for deploying static content to GitHub Pages
-name: Deploy static content to Pages
+name: 发布技术展示与 AI 助手
 
 on:
-  # Runs on pushes targeting the default branch
-  push:
-    branches: ["main"]
-
-  # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
 
-# Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
-permissions:
-  contents: read
-  pages: write
-  id-token: write
-
-# Allow only one concurrent deployment, skipping runs queued between the run in-progress and latest queued.
-# However, do NOT cancel in-progress runs as we want to allow these production deployments to complete.
 concurrency:
-  group: "pages"
+  group: portfolio-production
   cancel-in-progress: false
 
 jobs:
-  # Single deploy job since we're just deploying
-  deploy:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
+      url: ${{ steps.pages.outputs.page_url }}
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-      - name: Setup Pages
-        uses: actions/configure-pages@v5
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+      - uses: actions/checkout@v6
+      - uses: actions/configure-pages@v5
+
+      - name: Deploy the assistant
+        id: worker
+        uses: cloudflare/wrangler-action@v4
         with:
-          # Upload entire repository
-          path: '.'
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v5
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          wranglerVersion: "4.136.3"
+          workingDirectory: assistant
+          command: deploy
+          secrets: DEEPSEEK_API_KEY
+        env:
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+
+      - name: Configure the static page
+        env:
+          WORKER_URL: ${{ steps.worker.outputs.deployment-url }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          import re
+          import time
+          import urllib.request
+
+          root = os.environ['WORKER_URL'].strip().rstrip('/')
+          if not re.fullmatch(r'https://[a-zA-Z0-9.-]+\.workers\.dev', root):
+              raise SystemExit('Cloudflare did not return a workers.dev deployment URL')
+          for attempt in range(6):
+              try:
+                  with urllib.request.urlopen(root + '/health', timeout=10) as response:
+                      if json.load(response).get('status') == 'ok':
+                          break
+              except OSError:
+                  if attempt == 5:
+                      raise SystemExit('Assistant health check failed')
+              time.sleep(3)
+          else:
+              raise SystemExit('Assistant is not ready')
+          probe = urllib.request.Request(
+              root + '/api/chat',
+              data=json.dumps({'question': '数据研发智能体有哪些交付物？'}).encode(),
+              headers={'Content-Type': 'application/json', 'Origin': 'https://guang527.github.io'},
+          )
+          with urllib.request.urlopen(probe, timeout=65) as response:
+              content = response.read(200_000).decode()
+              if ('text/event-stream' not in response.headers.get('content-type', '')
+                  or 'event: delta\n' not in content or '"status":"answered"' not in content):
+                  raise SystemExit('Assistant streaming smoke test failed')
+          endpoint = 'const ASSISTANT_ENDPOINT = ' + json.dumps(root + '/api/chat') + ';'
+          page = Path('index.html').read_text(encoding='utf-8')
+          placeholder = 'const ASSISTANT_ENDPOINT = "";'
+          if page.count(placeholder) != 1:
+              raise SystemExit('Assistant endpoint slot missing')
+          public = Path('_pages')
+          public.mkdir()
+          (public / 'index.html').write_text(page.replace(placeholder, endpoint, 1), encoding='utf-8')
+          (public / '.nojekyll').touch()
+          PY
+
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _pages
+      - id: pages
+        uses: actions/deploy-pages@v4
