@@ -12,6 +12,8 @@ GitHub Pages 发布静态展示，Cloudflare Worker 执行站内检索、范围�
 
 源站浏览器域名按 `https://guang527.github.io` 配置。如果使用自定义域名，需要同步修改 Worker 的允许来源。
 
+如果 Worker 已用 Wrangler 登录部署，可将它的 `https://…workers.dev` 根地址保存为仓库 Actions 变量 `PORTFOLIO_WORKER_URL`。发布工作流会复用该 Worker，先核验其健康状态与真实流式回答，再部署 Pages。Worker 的运行时 Secret 由 Cloudflare 管理。
+
 ## 更新与恢复
 
 修改私有工程中的 Markdown 后，重建工程版并运行 `生成展示版.py`，它会同步生成本目录的 `index.html` 和 `assistant/knowledge.json`。将产物更新到 GitHub 仓库，再运行发布工作流。展示材料、构建输出和聊天请求均使用同一发布版本。

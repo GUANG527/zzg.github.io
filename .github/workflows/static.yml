@@ -24,6 +24,7 @@ jobs:
 
       - name: Deploy the assistant
         id: worker
+        if: ${{ vars.PORTFOLIO_WORKER_URL == '' }}
         uses: cloudflare/wrangler-action@v4
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -37,7 +38,7 @@ jobs:
 
       - name: Configure the static page
         env:
-          WORKER_URL: ${{ steps.worker.outputs.deployment-url }}
+          WORKER_URL: ${{ vars.PORTFOLIO_WORKER_URL || steps.worker.outputs.deployment-url }}
         run: |
           python3 - <<'PY'
           import json
